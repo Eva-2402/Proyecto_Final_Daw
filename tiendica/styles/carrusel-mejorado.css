@@ -1,0 +1,284 @@
+/* ============================================================
+   carrusel-mejorado.css — Carrusel horizontal con ProductCard mejoradas
+   ============================================================ */
+
+/* ─── CONTENEDOR DEL CARRUSEL ──────────────────────────────── */
+.carousel-mejorado {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-background, #fafafa);
+  padding: 2rem 0;
+}
+
+.productos-vacio {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-muted-foreground, #777);
+  background: var(--color-card, #fff);
+  border: 1px dashed var(--color-border, #ddd);
+  border-radius: var(--radius-xl, 12px);
+}
+
+.carousel-mejorado-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+/* ─── TRACK DEL CARRUSEL ───────────────────────────────────── */
+.carousel-track-mejorado {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0 1.5rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Chrome, Safari y Opera */
+.carousel-track-mejorado::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-item {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ─── BOTONES DE NAVEGACIÓN ────────────────────────────────── */
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
+  line-height: 1;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-border, #e5e5e5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 1.25rem;
+  color: var(--color-foreground, #000);
+}
+
+.carousel-nav-btn:hover {
+  background: var(--color-primary, #3b82f6);
+  border-color: var(--color-primary, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-nav-prev {
+  left: 0.5rem;
+}
+
+.carousel-nav-next {
+  right: 0.5rem;
+}
+
+/* Deshabilitado */
+.carousel-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.carousel-nav-btn:disabled:hover {
+  background: white;
+  border-color: var(--color-border, #e5e5e5);
+  color: var(--color-foreground, #000);
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ─── INDICADORES (DOTS) ───────────────────────────────────– */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0 1rem;
+}
+
+.carousel-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-muted, #e5e5e5);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  padding: 0;
+}
+
+.carousel-indicator.active {
+  background: var(--color-primary, #3b82f6);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.carousel-indicator:hover {
+  background: var(--color-primary, #3b82f6);
+}
+
+/* ─── RESPONSIVE ───────────────────────────────────────────– */
+@media (max-width: 1024px) {
+  .carousel-item {
+    max-width: 280px;
+  }
+
+  .carousel-track-mejorado {
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .carousel-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-mejorado {
+    padding: 1.5rem 0;
+  }
+
+  .carousel-item {
+    max-width: 240px;
+  }
+
+  .carousel-track-mejorado {
+    gap: 1rem;
+    padding: 0 0.75rem;
+  }
+
+  .carousel-nav-btn {
+    width: 36px;
+    height: 40px;
+    min-width: 36px;
+    font-size: 0.875rem;
+  }
+
+  .carousel-nav-prev {
+    left: 0;
+  }
+
+  .carousel-nav-next {
+    right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .carousel-mejorado {
+    overflow: visible;
+    padding: 1rem 0;
+  }
+
+  .carousel-mejorado-wrapper {
+    display: block;
+  }
+
+  .carousel-track-mejorado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .carousel-item {
+    width: min(100%, 320px);
+    max-width: 320px;
+    margin: 0 auto;
+    scroll-snap-align: none;
+  }
+
+  .carousel-nav-btn {
+    display: none;
+  }
+
+  .carousel-indicators {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-item {
+    max-width: min(220px, 82vw);
+  }
+
+  .carousel-track-mejorado {
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .carousel-nav-btn {
+    width: 32px;
+    height: 40px;
+    min-width: 32px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .carousel-track-mejorado {
+    gap: 1rem;
+  }
+
+  .carousel-item {
+    width: min(100%, 320px);
+  }
+}
+
+/* ─── TEMA OSCURO ──────────────────────────────────────────– */
+@media (prefers-color-scheme: dark) {
+  .carousel-mejorado {
+    background: var(--color-background, #0f0f0f);
+  }
+
+  .carousel-nav-btn {
+    background: var(--color-card, #1a1a1a);
+    border-color: var(--color-border, #333);
+    color: var(--color-foreground, #fff);
+  }
+
+  .carousel-nav-btn:hover {
+    background: var(--color-primary, #3b82f6);
+    border-color: var(--color-primary, #3b82f6);
+    color: white;
+  }
+
+  .carousel-nav-btn:disabled:hover {
+    background: var(--color-card, #1a1a1a);
+    border-color: var(--color-border, #333);
+    color: var(--color-foreground, #fff);
+  }
+}

@@ -1,0 +1,131 @@
+/* ============================================================
+   mapa.css — Mapa Leaflet, geolocalización y formulario contacto
+   ============================================================ */
+
+.map-wrapper {
+  max-width: 960px;
+  margin: 2rem auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+#map {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  height: 380px;
+  background: var(--color-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+#map:hover { box-shadow: var(--shadow-lg); border-color: var(--color-primary); }
+
+/* Caja flotante geolocalización */
+#geo-box {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  text-align: center;
+  z-index: 9999;
+  display: none;
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s ease;
+  transform: translateY(8px);
+}
+#geo-box.visible { display: block; opacity: 1; transform: translateY(0); }
+
+#geo-box .geo-lat,
+#geo-box .geo-lon { color: rgb(46, 125, 50); font-weight: 700; }
+#geo-box .geo-error { color: var(--color-destructive); font-weight: 700; }
+
+/* Formulario de contacto */
+#contacto-form {
+  max-width: 500px;
+  margin: 2.5rem auto;
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+  font-family: var(--font-sans);
+}
+#contacto-form input,
+#contacto-form textarea {
+  width: 100%;
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--color-input);
+  color: var(--color-foreground);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#contacto-form input:focus,
+#contacto-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+#contacto-form textarea { min-height: 120px; resize: vertical; }
+
+#contacto-form button {
+  width: 100%;
+  margin-top: .25rem;
+  padding: .85rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .25s ease, transform .2s ease, box-shadow .25s ease;
+}
+#contacto-form button:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  #map { height: 300px; }
+  #geo-box { bottom: 1rem; right: 1rem; left: 1rem; padding: .85rem 1rem; }
+  #contacto-form { margin: 1.5rem 1rem; padding: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .map-wrapper {
+    margin: 1.25rem auto;
+    padding: 0;
+  }
+
+  #map {
+    height: 260px;
+    border-radius: var(--radius-lg);
+  }
+
+  #geo-box {
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+  }
+}

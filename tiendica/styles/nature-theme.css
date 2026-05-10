@@ -1,0 +1,658 @@
+/* ============================================================
+   nature-theme.css — Sistema de diseño PetShop
+   Modo claro / oscuro.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== Tokens — Modo claro ===== */
+:root {
+  /* Paleta base */
+  --background:          rgb(250, 247, 242);
+  --foreground:          rgb(45,  33,  26);
+  --card:                rgb(255, 252, 248);
+  --card-foreground:     rgb(45,  33,  26);
+  --popover:             rgb(255, 252, 248);
+  --popover-foreground:  rgb(45,  33,  26);
+
+  /* Primario — verde musgo profundo */
+  --primary:             rgb(52,  110,  55);
+  --primary-foreground:  rgb(255, 252, 248);
+
+  /* Secundario — crema cálida */
+  --secondary:           rgb(238, 232, 220);
+  --secondary-foreground:rgb(52,  110,  55);
+
+  /* Muted — arena suave */
+  --muted:               rgb(232, 225, 213);
+  --muted-foreground:    rgb(120,  95,  80);
+
+  /* Acento — salvia */
+  --accent:              rgb(168, 197, 155);
+  --accent-foreground:   rgb(30,   70,  32);
+
+  /* Destructivo */
+  --destructive:         rgb(185,  40,  40);
+  --destructive-foreground: rgb(255, 252, 248);
+
+  /* UI */
+  --border:              rgb(215, 205, 190);
+  --input:               rgb(238, 232, 220);
+  --ring:                rgb(52,  110,  55);
+
+  /* Charts */
+  --chart-1:             rgb(90,  160,  95);
+  --chart-2:             rgb(65,  135,  70);
+  --chart-3:             rgb(52,  110,  55);
+  --chart-4:             rgb(38,   85,  42);
+  --chart-5:             rgb(22,   55,  25);
+
+  /* Sidebar */
+  --sidebar:             rgb(232, 225, 213);
+  --sidebar-foreground:  rgb(45,   33,  26);
+  --sidebar-primary:     rgb(52,  110,  55);
+  --sidebar-primary-foreground: rgb(255, 252, 248);
+  --sidebar-accent:      rgb(168, 197, 155);
+  --sidebar-accent-foreground:  rgb(30,   70,  32);
+  --sidebar-border:      rgb(215, 205, 190);
+  --sidebar-ring:        rgb(52,  110,  55);
+
+  /* Tipografía */
+  --font-sans:   'DM Sans', sans-serif;
+  --font-serif:  'DM Serif Display', serif;
+  --font-mono:   'JetBrains Mono', monospace;
+
+  /* Radio */
+  --radius: 0.6rem;
+
+  /* Sombras — más suaves y cálidas */
+  --shadow-2xs: 0 1px 2px 0 rgba(45, 33, 26, 0.04);
+  --shadow-xs:  0 1px 3px 0 rgba(45, 33, 26, 0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(45, 33, 26, 0.08), 0 1px 3px -1px rgba(45, 33, 26, 0.06);
+  --shadow:     0 4px 10px -2px rgba(45, 33, 26, 0.10), 0 2px 5px -2px rgba(45, 33, 26, 0.07);
+  --shadow-md:  0 6px 16px -3px rgba(45, 33, 26, 0.12), 0 3px 7px -3px rgba(45, 33, 26, 0.08);
+  --shadow-lg:  0 10px 24px -4px rgba(45, 33, 26, 0.14), 0 5px 10px -4px rgba(45, 33, 26, 0.08);
+  --shadow-xl:  0 18px 36px -6px rgba(45, 33, 26, 0.16), 0 8px 14px -6px rgba(45, 33, 26, 0.09);
+  --shadow-2xl: 0 28px 52px -8px rgba(45, 33, 26, 0.22);
+
+  /* Transiciones globales */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:   cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== Modo oscuro ===== */
+body.theme-dark,
+.theme-dark body {
+  --background:          rgb(24,  34,  26);
+  --foreground:          rgb(238, 232, 220);
+  --card:                rgb(32,  46,  34);
+  --card-foreground:     rgb(238, 232, 220);
+  --popover:             rgb(32,  46,  34);
+  --popover-foreground:  rgb(238, 232, 220);
+  --primary:             rgb(90,  160,  95);
+  --primary-foreground:  rgb(14,  28,  16);
+  --secondary:           rgb(44,  60,  46);
+  --secondary-foreground:rgb(200, 218, 200);
+  --muted:               rgb(36,  48,  38);
+  --muted-foreground:    rgb(180, 170, 155);
+  --accent:              rgb(65,  135,  70);
+  --accent-foreground:   rgb(238, 232, 220);
+  --destructive:         rgb(185,  40,  40);
+  --destructive-foreground: rgb(238, 232, 220);
+  --border:              rgb(55,   72,  57);
+  --input:               rgb(44,  60,  46);
+  --ring:                rgb(90,  160,  95);
+  --chart-1:             rgb(145, 200, 148);
+  --chart-2:             rgb(115, 178, 120);
+  --chart-3:             rgb(90,  160,  95);
+  --chart-4:             rgb(70,  140,  75);
+  --chart-5:             rgb(55,  115,  60);
+  --sidebar:             rgb(24,  34,  26);
+  --sidebar-foreground:  rgb(238, 232, 220);
+  --sidebar-primary:     rgb(90,  160,  95);
+  --sidebar-primary-foreground: rgb(14, 28, 16);
+  --sidebar-accent:      rgb(65,  135,  70);
+  --sidebar-accent-foreground:  rgb(238, 232, 220);
+  --sidebar-border:      rgb(55,   72,  57);
+  --sidebar-ring:        rgb(90,  160,  95);
+}
+
+/* ===== Alias semánticos (disponibles en light y dark) ===== */
+:root,
+body.theme-dark,
+.theme-dark body {
+  --color-background:            var(--background);
+  --color-foreground:            var(--foreground);
+  --color-card:                  var(--card);
+  --color-card-foreground:       var(--card-foreground);
+  --color-popover:               var(--popover);
+  --color-popover-foreground:    var(--popover-foreground);
+  --color-primary:               var(--primary);
+  --color-primary-foreground:    var(--primary-foreground);
+  --color-secondary:             var(--secondary);
+  --color-secondary-foreground:  var(--secondary-foreground);
+  --color-muted:                 var(--muted);
+  --color-muted-foreground:      var(--muted-foreground);
+  --color-accent:                var(--accent);
+  --color-accent-foreground:     var(--accent-foreground);
+  --color-destructive:           var(--destructive);
+  --color-destructive-foreground:var(--destructive-foreground);
+  --color-border:                var(--border);
+  --color-input:                 var(--input);
+  --color-ring:                  var(--ring);
+  --color-chart-1:               var(--chart-1);
+  --color-chart-2:               var(--chart-2);
+  --color-chart-3:               var(--chart-3);
+  --color-chart-4:               var(--chart-4);
+  --color-chart-5:               var(--chart-5);
+  --color-sidebar:               var(--sidebar);
+  --color-sidebar-foreground:    var(--sidebar-foreground);
+  --color-sidebar-primary:       var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:        var(--sidebar-accent);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-border:        var(--sidebar-border);
+  --color-sidebar-ring:          var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl:calc(var(--radius) + 12px);
+}
+
+/* ===== Reset base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  padding: 10px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Textura de grano muy sutil */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(168,197,155,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(52,110,55,0.05) 0%, transparent 55%);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+main,
+body > section,
+body > article {
+  width: min(1180px, calc(100% - 2rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > h1,
+body > h2,
+body > h3 {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1.25rem auto;
+}
+
+body > a.volver,
+body > a.traducible:not(.profile-chip) {
+  margin-left: max(1rem, calc((100vw - 1180px) / 2));
+}
+
+body > div[style*="display: flex"][style*="align-items: center"] {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1rem auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+body, a, button, input, select, textarea, [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23346e37' stroke='%23fff' stroke-width='1.4'%3E%3Cellipse cx='10' cy='11' rx='3.4' ry='4.4'/%3E%3Cellipse cx='16' cy='8.5' rx='3.4' ry='4.4'/%3E%3Cellipse cx='22' cy='11' rx='3.4' ry='4.4'/%3E%3Cellipse cx='12' cy='20' rx='4.4' ry='5' transform='rotate(-25 12 20)'/%3E%3Cellipse cx='20' cy='20' rx='4.4' ry='5' transform='rotate(25 20 20)'/%3E%3C/g%3E%3C/svg%3E") 8 8, auto;
+}
+
+/* ===== Tipografía ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-primary);
+  font-weight: 400;         /* DM Serif Display luce mejor sin bold forzado */
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin-top: 0;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+h3 { font-size: clamp(1.15rem, 2.5vw, 1.55rem); }
+
+p { margin-top: 0; }
+a { color: var(--color-primary); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--color-accent-foreground); text-decoration: underline; }
+
+code, pre, .code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* ===== Componentes base ===== */
+.card,
+.producto-item,
+.modal-content,
+.mensaje-bienvenida {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  font-family: var(--font-sans);
+  transition: box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out), border-color 0.3s ease;
+}
+.card:hover,
+.producto-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+/* ===== Inputs ===== */
+input, select, textarea {
+  background: var(--color-input);
+  color: var(--color-foreground);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.97rem;
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-xs);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.75;
+}
+
+/* ===== Botones ===== */
+button, .btn {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: 1.5px solid transparent;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition:
+    background 0.25s var(--ease-out),
+    color 0.25s ease,
+    box-shadow 0.25s var(--ease-out),
+    transform 0.2s var(--ease-back);
+}
+button:hover, .btn:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+button:active, .btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Variante secundaria */
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+  border-color: var(--color-border);
+}
+.btn-secondary:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border-color: transparent;
+}
+
+/* ===== Botón icono ===== */
+.icon-btn,
+#idiomaBtn {
+  background: var(--color-secondary);
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-out), background 0.2s ease, transform 0.2s var(--ease-back);
+  flex: 0 0 42px;
+  overflow: hidden;
+}
+.icon-btn:hover,
+#idiomaBtn:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-accent);
+  transform: scale(1.08);
+}
+.icon-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
+  max-width: 70%;
+  max-height: 70%;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 42px;
+  padding: .35rem .8rem .35rem .4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-xs);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profile-chip:hover {
+  text-decoration: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-muted);
+}
+
+.profile-header-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.welcome-card {
+  width: fit-content;
+  max-width: min(680px, calc(100% - 2rem));
+  margin: 1rem auto 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.welcome-card img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-muted);
+  border: 2px solid var(--color-secondary);
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-card) 78%, transparent);
+}
+
+.site-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.footer-brand:hover { text-decoration: none; }
+
+.footer-brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.footer-links a {
+  padding: .45rem .7rem;
+  border-radius: var(--radius-md);
+  color: var(--color-foreground);
+  font-weight: 700;
+}
+
+table {
+  max-width: 100%;
+}
+
+th,
+td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  main,
+  body > section,
+  body > article,
+  body > h1,
+  body > h2,
+  body > h3,
+  body > div[style*="display: flex"][style*="align-items: center"] {
+    width: min(100% - 1.5rem, 760px);
+  }
+
+  body > h1,
+  body > h2,
+  body > h3 {
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  main,
+  body > section,
+  body > article,
+  body > h1,
+  body > h2,
+  body > h3,
+  body > div[style*="display: flex"][style*="align-items: center"] {
+    width: calc(100% - 1rem);
+  }
+
+  body > div[style*="display: flex"][style*="align-items: center"] {
+    padding-right: 3.25rem;
+  }
+
+  .profile-chip {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .profile-chip span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .welcome-card {
+    width: calc(100% - 1rem);
+    max-width: none;
+    border-radius: var(--radius-xl);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .site-footer {
+    margin-top: 2.5rem;
+    padding: 1.5rem .75rem;
+  }
+
+  .footer-links a {
+    padding: .5rem .6rem;
+  }
+}
+
+/* ===== Navegación ===== */
+nav,
+.menu_desplegable {
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-foreground);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  border: 1px solid var(--color-sidebar-border);
+}
+nav a,
+.menu_desplegable a {
+  color: var(--color-sidebar-foreground);
+  font-weight: 500;
+  font-size: 0.97rem;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-md);
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+nav a:hover,
+.menu_desplegable a:hover {
+  background: var(--color-sidebar-accent);
+  color: var(--color-sidebar-accent-foreground);
+  text-decoration: none;
+}
+
+/* ===== Utilidades de estado ===== */
+.mensaje-exito,
+p[style*="color:green"] {
+  color: rgb(38, 100, 42);
+  background: color-mix(in srgb, rgb(52,110,55) 10%, var(--color-card));
+  border-left: 4px solid rgb(52, 110, 55);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+.mensaje-error,
+p[style*="color:red"] {
+  color: var(--color-destructive);
+  background: color-mix(in srgb, var(--color-destructive) 8%, var(--color-card));
+  border-left: 4px solid var(--color-destructive);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+/* ===== Modo oscuro body ===== */
+body.theme-dark,
+.theme-dark body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}

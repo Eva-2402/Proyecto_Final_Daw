@@ -1,0 +1,207 @@
+/* ============================================================
+   menu.css - menu global responsive
+   ============================================================ */
+
+#menu_hamburguesa {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1401;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-card) 92%, transparent);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+#menu_hamburguesa:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+#menu_hamburguesa span {
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  display: block;
+  transform-origin: center;
+  transition: transform .25s ease, opacity .2s ease;
+  pointer-events: none;
+}
+
+body.menu-open #menu_hamburguesa span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+body.menu-open #menu_hamburguesa span:nth-child(2) {
+  opacity: 0;
+}
+
+body.menu-open #menu_hamburguesa span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+#menu_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1399;
+  background: rgba(24, 34, 26, .38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+body.menu-open #menu_overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu_desplegable {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1400;
+  width: min(360px, 88vw);
+  height: 100vh;
+  margin: 0;
+  padding: 5.5rem 1rem 1.25rem;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  border-radius: 24px 0 0 24px;
+  background: color-mix(in srgb, var(--color-card) 94%, transparent);
+  color: var(--color-card-foreground);
+  box-shadow: -18px 0 42px rgba(45, 33, 26, .18);
+  overflow-y: auto;
+  transform: translateX(100%);
+  display: block;
+  backdrop-filter: blur(18px);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+body.menu-open .menu_desplegable {
+  transform: translateX(0);
+}
+
+.menu_desplegable ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .45rem;
+}
+
+.menu_desplegable li {
+  margin: 0;
+  padding: 0;
+}
+
+.menu_desplegable a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: .8rem 1rem;
+  border-radius: var(--radius-lg);
+  color: var(--color-foreground);
+  font-weight: 700;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.menu_desplegable a:hover,
+.menu_desplegable a:focus-visible {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+  border-color: var(--color-border);
+  transform: translateX(-2px);
+  text-decoration: none;
+  outline: none;
+}
+
+.menu_desplegable a[href$="logout.php"] {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+  border-color: color-mix(in srgb, var(--destructive) 80%, black);
+}
+
+.menu_desplegable a[href$="logout.php"]:hover,
+.menu_desplegable a[href$="logout.php"]:focus-visible {
+  background: color-mix(in srgb, var(--destructive) 86%, black);
+  color: var(--destructive-foreground);
+  border-color: color-mix(in srgb, var(--destructive) 70%, black);
+}
+
+@media (min-width: 1025px) {
+  #menu_hamburguesa {
+    display: none;
+  }
+
+  #menu_overlay {
+    display: none;
+  }
+
+  .menu_desplegable {
+    position: sticky;
+    top: .75rem;
+    z-index: 50;
+    width: min(1180px, calc(100% - 2rem));
+    height: auto;
+    transform: none;
+    margin: .75rem auto 1.5rem;
+    padding: .65rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    overflow: visible;
+    backdrop-filter: blur(12px);
+  }
+
+  .menu_desplegable ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .menu_desplegable a {
+    min-height: 42px;
+    padding: .55rem .9rem;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #menu_hamburguesa {
+    top: .75rem;
+    right: .75rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu_desplegable {
+    width: min(320px, 92vw);
+    border-radius: 20px 0 0 20px;
+    padding-top: 5rem;
+  }
+
+  .menu_desplegable a {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+}

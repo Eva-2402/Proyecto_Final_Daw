@@ -1,0 +1,118 @@
+/* ============================================================
+   categorias.css — Grid de categorías estilo Nature
+   ============================================================ */
+
+.category-nav {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  margin: 1.25rem auto 2rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.categorias {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.categorias li {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.categorias li::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, transparent 70%);
+  opacity: .9;
+  z-index: 0;
+  transition: opacity .3s ease;
+}
+
+.categorias li:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+.categorias li:hover::before { opacity: 1; background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%); }
+
+.categorias li a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--color-secondary-foreground);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  transition: color .25s ease;
+}
+.categorias li a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.category-select-wrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .category-nav {
+    margin: 1rem auto 1.5rem;
+  }
+
+  .categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+  }
+
+  .categorias li {
+    flex: 1 1 150px;
+    max-width: 190px;
+  }
+
+  .categorias li a { padding: .85rem .75rem; font-size: 1rem; }
+}
+
+@media (max-width: 640px) {
+  .categorias {
+    display: none;
+  }
+
+  .category-select-wrap {
+    display: grid;
+    gap: .45rem;
+    width: min(100%, 420px);
+    margin: 0 auto;
+    color: var(--color-foreground);
+    font-weight: 800;
+  }
+
+  .category-select {
+    min-height: 48px;
+    padding: .75rem 1rem;
+    background: var(--color-card);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+  }
+}

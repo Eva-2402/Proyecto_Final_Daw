@@ -1,0 +1,146 @@
+/* ============================================================
+   admin.css — Panel de administración
+   ============================================================ */
+
+.admin-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+.admin-actions .btn {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: .8rem 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background .25s ease, transform .2s ease, box-shadow .25s ease;
+}
+.admin-actions .btn:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== Tabla admin ===== */
+.admin-table {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: .5rem;
+}
+.admin-table table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  min-width: 700px;
+  width: 100%;
+  max-width: 1100px;
+  font-family: var(--font-sans);
+}
+.admin-table th, .admin-table td {
+  padding: 1rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.admin-table th {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 700;
+  letter-spacing: .02em;
+  font-size: .92rem;
+  text-transform: uppercase;
+}
+.admin-table tbody tr { transition: background .2s ease; }
+.admin-table tbody tr:hover { background: var(--color-secondary); }
+.admin-table tr:last-child td { border-bottom: none; }
+
+/* ===== Selector de GIFs admin ===== */
+.admin-gif-selector {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+.admin-gif-selector button {
+  width: auto;
+  margin: .35rem;
+  padding: .55rem 1.1rem;
+}
+.admin-gif {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+  margin-left: .8rem;
+  vertical-align: middle;
+}
+
+/* ===== Botón eliminar ===== */
+.btn-eliminar {
+  background: var(--color-destructive);
+  color: var(--color-destructive-foreground);
+}
+.btn-eliminar:hover {
+  background: var(--color-destructive);
+  filter: brightness(.9);
+  transform: translateY(-2px);
+}
+
+/* ===== Grid productos admin ===== */
+.productos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 0;
+}
+.productos-lista h3 { grid-column: 1 / -1; margin: 0 0 .5rem; }
+
+@media (max-width: 768px) {
+  .admin-actions { flex-direction: column; align-items: stretch; }
+  .admin-table {
+    justify-content: flex-start;
+    margin-left: auto;
+    margin-right: auto;
+    width: min(100%, calc(100vw - 1rem));
+  }
+  .admin-table table { min-width: 620px; }
+  .admin-table th, .admin-table td { padding: .7rem .5rem; font-size: .9rem; }
+}
+
+@media (max-width: 520px) {
+  .admin-actions {
+    margin: 1rem auto 1.5rem;
+    width: min(100%, 360px);
+  }
+
+  .admin-table table {
+    min-width: 560px;
+  }
+
+  .productos-lista {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
